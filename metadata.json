@@ -1,0 +1,6 @@
+{
+  "name": "CompanyCraft",
+  "description": "A 2D web business simulation game with interactive office map, employee hiring, task assignment, productivity tracking, and AI scenario advisor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
