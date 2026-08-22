@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { TubesCursor } from '@/components/ui/tubes-cursor';
 import {
   Building2,
   Sparkles,
@@ -119,9 +120,16 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   };
 
   return (
-    <div id="landing_page_root" className="min-h-screen bg-[#F7F4ED] text-[#243324] flex flex-col font-sans selection:bg-[#8FA28A] selection:text-white">
+    <div id="landing_page_root" className="relative min-h-screen bg-[#F7F4ED] text-[#243324] flex flex-col font-sans selection:bg-[#8FA28A] selection:text-white overflow-x-hidden">
+      {/* Interactive 3D Tubes Cursor Background */}
+      <TubesCursor
+        colors={['#5e72e4', '#8965e0', '#f5365c']}
+        lightColors={['#21d4fd', '#b721ff', '#f4d03f', '#11cdef']}
+        className="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-75"
+      />
+
       {/* Top Navigation */}
-      <header id="landing_header" className="sticky top-0 z-40 bg-[#F7F4ED]/90 backdrop-blur-md border-b border-[#C7D3C0] px-4 sm:px-8 py-3.5">
+      <header id="landing_header" className="relative z-40 bg-[#F7F4ED]/85 backdrop-blur-md border-b border-[#C7D3C0] px-4 sm:px-8 py-3.5">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-[#8FA28A] text-white flex items-center justify-center font-black text-xl shadow-xs">
