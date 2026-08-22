@@ -120,19 +120,27 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   };
 
   return (
-    <div id="landing_page_root" className="relative min-h-screen bg-[#F7F4ED] text-[#243324] flex flex-col font-sans selection:bg-[#8FA28A] selection:text-white overflow-x-hidden">
-      {/* Interactive 3D Tubes Cursor Background */}
+    <div id="landing_page_root" className="relative min-h-screen bg-[#F5F2EA] text-[#243324] flex flex-col font-sans selection:bg-[#8FA28A] selection:text-white overflow-x-hidden">
+      {/* Dynamic Ambient Background Glow Mesh */}
+      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div className="absolute top-[-10%] left-[-5%] w-[550px] sm:w-[750px] h-[550px] sm:h-[750px] rounded-full bg-gradient-to-br from-[#8FA28A]/35 via-[#C8A96B]/25 to-transparent blur-3xl" />
+        <div className="absolute top-[30%] right-[-10%] w-[450px] sm:w-[650px] h-[450px] sm:h-[650px] rounded-full bg-gradient-to-bl from-indigo-400/25 via-purple-400/20 to-transparent blur-3xl" />
+        <div className="absolute bottom-[-10%] left-[20%] w-[500px] sm:w-[700px] h-[500px] sm:h-[700px] rounded-full bg-gradient-to-tr from-emerald-400/25 via-[#8FA28A]/20 to-transparent blur-3xl" />
+      </div>
+
+      {/* Interactive 3D Tubes Cursor Background Layer */}
       <TubesCursor
         colors={['#5e72e4', '#8965e0', '#f5365c']}
         lightColors={['#21d4fd', '#b721ff', '#f4d03f', '#11cdef']}
-        className="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-75"
+        className="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-90 mix-blend-multiply sm:mix-blend-normal"
+        showControlBadge={true}
       />
 
       {/* Top Navigation */}
-      <header id="landing_header" className="relative z-40 bg-[#F7F4ED]/85 backdrop-blur-md border-b border-[#C7D3C0] px-4 sm:px-8 py-3.5">
+      <header id="landing_header" className="relative z-40 bg-white/75 backdrop-blur-xl border-b border-white/60 px-4 sm:px-8 py-3.5 shadow-xs">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#8FA28A] text-white flex items-center justify-center font-black text-xl shadow-xs">
+            <div className="w-10 h-10 rounded-2xl bg-[#8FA28A] text-white flex items-center justify-center font-black text-xl shadow-md">
               CC
             </div>
             <div>
@@ -149,7 +157,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <button
               id="btn_landing_quick_demo"
               onClick={() => handleDemoLogin('instant')}
-              className="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-[#8FA28A] bg-white border border-[#C7D3C0] hover:border-[#8FA28A] transition-all shadow-2xs"
+              className="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-[#8FA28A] bg-white/90 hover:bg-white border border-[#C7D3C0] hover:border-[#8FA28A] transition-all shadow-xs"
             >
               <Zap className="w-3.5 h-3.5 text-[#C8A96B]" />
               <span>Instant Guest Mode</span>
@@ -166,7 +174,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <button
               id="btn_landing_nav_signup"
               onClick={() => openAuth('signup')}
-              className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-[#8FA28A] hover:bg-[#7D9178] shadow-xs transition-all flex items-center gap-1.5"
+              className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-[#8FA28A] hover:bg-[#7D9178] shadow-md transition-all flex items-center gap-1.5 hover:shadow-lg active:scale-95"
             >
               <span>Get Started</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -176,21 +184,21 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       </header>
 
       {/* Hero Section */}
-      <main className="flex-1">
+      <main className="relative z-10 flex-1">
         <section id="hero_section" className="py-12 sm:py-20 px-4 sm:px-8 max-w-7xl mx-auto">
           <div className="text-center max-w-3xl mx-auto space-y-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#C7D3C0] shadow-2xs">
-              <Sparkles className="w-3.5 h-3.5 text-[#C8A96B]" />
-              <span className="text-xs font-bold text-[#5A6B56]">
-                Interactive 2D Floor Simulation & Gemini AI Strategy
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-white/80 shadow-sm">
+              <Sparkles className="w-3.5 h-3.5 text-[#C8A96B] animate-pulse" />
+              <span className="text-xs font-bold text-[#243324]">
+                Interactive 3D Tubes Cursor · 2D Floor Simulation · Gemini AI
               </span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-[#243324] tracking-tight leading-[1.12]">
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-[#243324] tracking-tight leading-[1.12] drop-shadow-xs">
               Incorporate, Scale, and Command Your Company
             </h1>
 
-            <p className="text-sm sm:text-base text-[#5A6B56] leading-relaxed max-w-2xl mx-auto font-medium">
+            <p className="text-sm sm:text-base text-[#465744] leading-relaxed max-w-2xl mx-auto font-medium">
               Take the helm as Founder & CEO. Hire specialized talent, manage live employee morale, assign high-margin Kanban projects, and tackle dynamic AI executive dilemmas in real time.
             </p>
 
@@ -199,7 +207,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <button
                 id="btn_hero_launch_demo"
                 onClick={() => handleDemoLogin('ceo')}
-                className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-[#8FA28A] hover:bg-[#7D9178] text-white font-extrabold text-sm shadow-md transition-all flex items-center justify-center gap-2"
+                className="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-[#8FA28A] hover:bg-[#7D9178] text-white font-extrabold text-sm shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 active:scale-95"
               >
                 <Play className="w-4 h-4 text-[#C8A96B] fill-current" />
                 <span>Launch CEO Demo Simulation</span>
@@ -208,7 +216,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <button
                 id="btn_hero_auth_modal"
                 onClick={() => openAuth('signup')}
-                className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-white hover:bg-[#ECE7DC] border border-[#C7D3C0] text-[#243324] font-bold text-sm shadow-2xs transition-all flex items-center justify-center gap-2"
+                className="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-white/90 hover:bg-white border border-white/80 text-[#243324] font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 active:scale-95 backdrop-blur-md"
               >
                 <User className="w-4 h-4 text-[#8FA28A]" />
                 <span>Create Founder Account</span>
@@ -217,7 +225,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
             {/* Demo Credentials Pill Bar */}
             <div className="pt-3">
-              <div className="inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 p-2 rounded-2xl bg-white/70 border border-[#C7D3C0] text-xs">
+              <div className="inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 p-2.5 rounded-2xl bg-white/80 backdrop-blur-xl border border-white/80 text-xs shadow-md">
                 <span className="font-bold text-[#5A6B56] px-1 flex items-center gap-1">
                   <Lock className="w-3 h-3 text-[#C8A96B]" />
                   <span>One-Click Demo Credentials:</span>
@@ -225,14 +233,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 <button
                   id="btn_pill_demo_ceo"
                   onClick={() => handleDemoLogin('ceo')}
-                  className="px-2.5 py-1 rounded-lg bg-[#F7F4ED] hover:bg-[#ECE7DC] border border-[#C7D3C0] text-[11px] font-semibold text-[#243324] transition-colors"
+                  className="px-3 py-1 rounded-xl bg-white/90 hover:bg-white border border-[#C7D3C0] text-[11px] font-semibold text-[#243324] transition-all shadow-2xs hover:border-[#8FA28A]"
                 >
                   👑 CEO: <span className="font-mono text-[#8FA28A]">ceo@companycraft.io</span>
                 </button>
                 <button
                   id="btn_pill_demo_ops"
                   onClick={() => handleDemoLogin('ops')}
-                  className="px-2.5 py-1 rounded-lg bg-[#F7F4ED] hover:bg-[#ECE7DC] border border-[#C7D3C0] text-[11px] font-semibold text-[#243324] transition-colors"
+                  className="px-3 py-1 rounded-xl bg-white/90 hover:bg-white border border-[#C7D3C0] text-[11px] font-semibold text-[#243324] transition-all shadow-2xs hover:border-[#8FA28A]"
                 >
                   ⚡ Ops: <span className="font-mono text-[#8FA28A]">ops@companycraft.io</span>
                 </button>
@@ -240,10 +248,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             </div>
           </div>
 
-          {/* Interactive Feature Preview Showcase */}
-          <div id="interactive_preview_container" className="mt-12 sm:mt-16 bg-white rounded-3xl border border-[#C7D3C0] p-4 sm:p-7 shadow-lg">
+          {/* Interactive Feature Preview Showcase with Glassmorphism */}
+          <div id="interactive_preview_container" className="mt-12 sm:mt-16 bg-white/80 backdrop-blur-xl rounded-3xl border border-white/80 p-4 sm:p-7 shadow-2xl transition-all">
             {/* Feature Tabs */}
-            <div className="flex flex-wrap items-center justify-center gap-2 border-b border-[#C7D3C0] pb-4 mb-6">
+            <div className="flex flex-wrap items-center justify-center gap-2 border-b border-[#C7D3C0]/70 pb-4 mb-6">
               {[
                 { id: 'office', label: '2D Office Floor', icon: <Building2 className="w-4 h-4" /> },
                 { id: 'kanban', label: 'Kanban Task Board', icon: <KanbanSquare className="w-4 h-4" /> },
@@ -257,10 +265,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     if (soundEnabled) playSound('click');
                     setActivePreviewTab(tab.id as any);
                   }}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+                  className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${
                     activePreviewTab === tab.id
-                      ? 'bg-[#8FA28A] text-white shadow-xs'
-                      : 'bg-[#F7F4ED] text-[#5A6B56] hover:text-[#243324] border border-[#C7D3C0]'
+                      ? 'bg-[#8FA28A] text-white shadow-md'
+                      : 'bg-white/70 text-[#5A6B56] hover:text-[#243324] border border-[#C7D3C0]/60 hover:bg-white'
                   }`}
                 >
                   {tab.icon}
@@ -270,7 +278,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             </div>
 
             {/* Preview Body */}
-            <div className="bg-[#F7F4ED] rounded-2xl border border-[#C7D3C0] p-5 sm:p-8 min-h-[300px] flex flex-col justify-center">
+            <div className="bg-[#F7F4ED]/80 backdrop-blur-md rounded-2xl border border-[#C7D3C0]/80 p-5 sm:p-8 min-h-[300px] flex flex-col justify-center shadow-inner">
               {activePreviewTab === 'office' && (
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
                   <div className="space-y-3 lg:col-span-1">
@@ -296,7 +304,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     </div>
                   </div>
 
-                  <div className="lg:col-span-2 bg-white rounded-2xl border border-[#C7D3C0] p-4 shadow-sm">
+                  <div className="lg:col-span-2 bg-white/90 backdrop-blur-md rounded-2xl border border-[#C7D3C0] p-4 shadow-sm">
                     <div className="flex items-center justify-between border-b border-[#C7D3C0] pb-2 mb-3 text-xs">
                       <span className="font-bold text-[#243324]">Floor Plan: Headquarters Level 1</span>
                       <span className="text-[11px] font-semibold text-[#8FA28A] bg-[#F7F4ED] px-2 py-0.5 rounded-md border border-[#C7D3C0]">
@@ -310,8 +318,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                         { role: 'Marketing Lead', name: 'Devon Reed', task: 'Product Launch Campaign', color: '#5A6B56', status: 'In Lounge ☕' },
                         { role: 'QA Engineer', name: 'Taylor Brooks', task: 'Automated E2E Suite', color: '#8FA28A', status: 'Reviewing' },
                       ].map((card, i) => (
-                        <div key={i} className="p-3 rounded-xl bg-[#F7F4ED] border border-[#C7D3C0] space-y-1 text-left">
-                          <div className="w-6 h-6 rounded-lg text-white font-bold text-[10px] flex items-center justify-center" style={{ backgroundColor: card.color }}>
+                        <div key={i} className="p-3 rounded-xl bg-[#F7F4ED] border border-[#C7D3C0] space-y-1 text-left shadow-2xs">
+                          <div className="w-6 h-6 rounded-lg text-white font-bold text-[10px] flex items-center justify-center shadow-xs" style={{ backgroundColor: card.color }}>
                             {card.name.charAt(0)}
                           </div>
                           <div className="font-bold text-xs text-[#243324] truncate">{card.name}</div>
@@ -339,7 +347,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     </p>
                   </div>
                   <div className="lg:col-span-2 grid grid-cols-3 gap-3">
-                    <div className="bg-white p-3 rounded-xl border border-[#C7D3C0]">
+                    <div className="bg-white/90 backdrop-blur-md p-3 rounded-xl border border-[#C7D3C0] shadow-xs">
                       <div className="font-bold text-xs text-[#243324] mb-2 flex items-center justify-between">
                         <span>Backlog</span>
                         <span className="text-[10px] bg-[#F7F4ED] px-1.5 py-0.5 rounded border border-[#C7D3C0]">3</span>
@@ -349,7 +357,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                         <div className="text-[#8FA28A] font-bold">+$4,200</div>
                       </div>
                     </div>
-                    <div className="bg-white p-3 rounded-xl border border-[#C7D3C0]">
+                    <div className="bg-white/90 backdrop-blur-md p-3 rounded-xl border border-[#C7D3C0] shadow-xs">
                       <div className="font-bold text-xs text-[#243324] mb-2 flex items-center justify-between">
                         <span>In Progress</span>
                         <span className="text-[10px] bg-[#8FA28A] text-white px-1.5 py-0.5 rounded">2</span>
@@ -361,7 +369,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                         </div>
                       </div>
                     </div>
-                    <div className="bg-white p-3 rounded-xl border border-[#C7D3C0]">
+                    <div className="bg-white/90 backdrop-blur-md p-3 rounded-xl border border-[#C7D3C0] shadow-xs">
                       <div className="font-bold text-xs text-[#243324] mb-2 flex items-center justify-between">
                         <span>Delivered</span>
                         <span className="text-[10px] bg-[#F7F4ED] px-1.5 py-0.5 rounded border border-[#C7D3C0]">14</span>
@@ -389,9 +397,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                       Receive real-time tactical feedback on burn rates, employee burnout, and dynamic trade-off scenarios generated tailored to your live company balance sheet.
                     </p>
                   </div>
-                  <div className="lg:col-span-2 bg-white rounded-2xl border border-[#C7D3C0] p-4 space-y-3 shadow-xs">
+                  <div className="lg:col-span-2 bg-white/90 backdrop-blur-md rounded-2xl border border-[#C7D3C0] p-4 space-y-3 shadow-xs">
                     <div className="flex items-start gap-2.5">
-                      <div className="w-8 h-8 rounded-xl bg-[#8FA28A] text-white flex items-center justify-center font-bold text-xs shrink-0">
+                      <div className="w-8 h-8 rounded-xl bg-[#8FA28A] text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">
                         AI
                       </div>
                       <div className="p-3 rounded-2xl bg-[#F7F4ED] border border-[#C7D3C0] text-xs text-[#243324] space-y-1">
@@ -420,12 +428,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     </p>
                   </div>
                   <div className="lg:col-span-2 grid grid-cols-2 gap-3">
-                    <div className="p-3.5 bg-white rounded-2xl border border-[#C7D3C0] text-left">
+                    <div className="p-3.5 bg-white/90 backdrop-blur-md rounded-2xl border border-[#C7D3C0] text-left shadow-xs">
                       <span className="text-[10px] uppercase font-bold text-[#5A6B56]">Total Lifetime Revenue</span>
                       <div className="text-xl font-black text-[#8FA28A] mt-0.5">$148,250</div>
                       <span className="text-[10px] text-[#5A6B56]">24 Projects Delivered</span>
                     </div>
-                    <div className="p-3.5 bg-white rounded-2xl border border-[#C7D3C0] text-left">
+                    <div className="p-3.5 bg-white/90 backdrop-blur-md rounded-2xl border border-[#C7D3C0] text-left shadow-xs">
                       <span className="text-[10px] uppercase font-bold text-[#5A6B56]">Team Morale / Stress</span>
                       <div className="text-xl font-black text-[#243324] mt-0.5">88% / 14%</div>
                       <span className="text-[10px] text-[#8FA28A] font-semibold">Low Burnout Risk</span>
@@ -436,10 +444,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             </div>
           </div>
 
-          {/* Key Value Cards */}
+          {/* Key Value Cards with Glassmorphism */}
           <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
-            <div className="p-5 sm:p-6 bg-white rounded-3xl border border-[#C7D3C0] space-y-2.5 shadow-xs">
-              <div className="w-10 h-10 rounded-2xl bg-[#F7F4ED] border border-[#C7D3C0] flex items-center justify-center text-[#8FA28A]">
+            <div className="p-5 sm:p-6 bg-white/85 backdrop-blur-xl rounded-3xl border border-white/80 space-y-2.5 shadow-lg hover:shadow-xl transition-all">
+              <div className="w-10 h-10 rounded-2xl bg-[#F7F4ED] border border-[#C7D3C0] flex items-center justify-center text-[#8FA28A] shadow-2xs">
                 <Users className="w-5 h-5" />
               </div>
               <h3 className="font-extrabold text-base text-[#243324]">Recruit Top Talent</h3>
@@ -448,8 +456,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               </p>
             </div>
 
-            <div className="p-5 sm:p-6 bg-white rounded-3xl border border-[#C7D3C0] space-y-2.5 shadow-xs">
-              <div className="w-10 h-10 rounded-2xl bg-[#F7F4ED] border border-[#C7D3C0] flex items-center justify-center text-[#C8A96B]">
+            <div className="p-5 sm:p-6 bg-white/85 backdrop-blur-xl rounded-3xl border border-white/80 space-y-2.5 shadow-lg hover:shadow-xl transition-all">
+              <div className="w-10 h-10 rounded-2xl bg-[#F7F4ED] border border-[#C7D3C0] flex items-center justify-center text-[#C8A96B] shadow-2xs">
                 <Coffee className="w-5 h-5" />
               </div>
               <h3 className="font-extrabold text-base text-[#243324]">Prevent Employee Burnout</h3>
@@ -458,8 +466,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               </p>
             </div>
 
-            <div className="p-5 sm:p-6 bg-white rounded-3xl border border-[#C7D3C0] space-y-2.5 shadow-xs">
-              <div className="w-10 h-10 rounded-2xl bg-[#F7F4ED] border border-[#C7D3C0] flex items-center justify-center text-[#8FA28A]">
+            <div className="p-5 sm:p-6 bg-white/85 backdrop-blur-xl rounded-3xl border border-white/80 space-y-2.5 shadow-lg hover:shadow-xl transition-all">
+              <div className="w-10 h-10 rounded-2xl bg-[#F7F4ED] border border-[#C7D3C0] flex items-center justify-center text-[#8FA28A] shadow-2xs">
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <h3 className="font-extrabold text-base text-[#243324]">Unicorn Milestones</h3>
@@ -472,23 +480,23 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       </main>
 
       {/* Footer */}
-      <footer id="landing_footer" className="bg-white border-t border-[#C7D3C0] py-6 px-4 sm:px-8 text-center text-xs text-[#5A6B56]">
+      <footer id="landing_footer" className="relative z-20 bg-white/80 backdrop-blur-xl border-t border-white/70 py-6 px-4 sm:px-8 text-center text-xs text-[#5A6B56]">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <div className="w-6 h-6 rounded-lg bg-[#8FA28A] text-white flex items-center justify-center font-bold text-xs">
+            <div className="w-6 h-6 rounded-lg bg-[#8FA28A] text-white flex items-center justify-center font-bold text-xs shadow-xs">
               CC
             </div>
             <span className="font-bold text-[#243324]">CompanyCraft Simulator</span>
             <span>· All rights reserved</span>
           </div>
-          <div className="flex items-center gap-4 text-xs">
-            <button onClick={() => handleDemoLogin('ceo')} className="hover:text-[#243324] underline">
-              CEO Demo
+          <div className="flex items-center gap-4 text-xs font-semibold">
+            <button onClick={() => handleDemoLogin('ceo')} className="text-[#243324] hover:text-[#8FA28A] transition-colors underline">
+              👑 CEO Demo
             </button>
-            <button onClick={() => handleDemoLogin('ops')} className="hover:text-[#243324] underline">
-              Ops Demo
+            <button onClick={() => handleDemoLogin('ops')} className="text-[#243324] hover:text-[#8FA28A] transition-colors underline">
+              ⚡ Ops Demo
             </button>
-            <button onClick={() => openAuth('login')} className="hover:text-[#243324] underline">
+            <button onClick={() => openAuth('login')} className="text-[#243324] hover:text-[#8FA28A] transition-colors underline">
               Sign In
             </button>
           </div>
