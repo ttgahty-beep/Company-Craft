@@ -309,7 +309,6 @@ export const INITIAL_OFFICE_ROOMS: OfficeRoom[] = [
     upgradeCost: 2000,
     furniture: [
       { id: 'f_rec_desk', name: 'Front Desk', type: 'desk', x: 100, y: 90, width: 80, height: 40, icon: '🛎️' },
-      { id: 'f_rec_plant1', name: 'Lobby Palm', type: 'plant', x: 55, y: 60, width: 30, height: 30, icon: '🌿' },
       { id: 'f_rec_couch', name: 'Waiting Sofa', type: 'couch', x: 60, y: 150, width: 70, height: 35, icon: '🛋️' }
     ]
   },
@@ -334,8 +333,7 @@ export const INITIAL_OFFICE_ROOMS: OfficeRoom[] = [
       { id: 'f_desk_5', name: 'Workstation 5', type: 'desk', x: 330, y: 200, width: 70, height: 50, icon: '🖥️' },
       { id: 'f_desk_6', name: 'Workstation 6', type: 'desk', x: 440, y: 200, width: 70, height: 50, icon: '🖥️' },
       { id: 'f_desk_7', name: 'Workstation 7', type: 'desk', x: 550, y: 200, width: 70, height: 50, icon: '🖥️' },
-      { id: 'f_desk_8', name: 'Workstation 8', type: 'desk', x: 660, y: 200, width: 70, height: 50, icon: '🖥️' },
-      { id: 'f_work_plant', name: 'Corner Monstera', type: 'plant', x: 730, y: 55, width: 25, height: 25, icon: '🪴' }
+      { id: 'f_desk_8', name: 'Workstation 8', type: 'desk', x: 660, y: 200, width: 70, height: 50, icon: '🖥️' }
     ]
   },
   {
@@ -394,6 +392,27 @@ export const INITIAL_OFFICE_ROOMS: OfficeRoom[] = [
     ]
   }
 ];
+
+export interface DeskSlot {
+  deskId: string;
+  x: number;
+  y: number;
+}
+
+export const WORKSTATION_SLOTS: DeskSlot[] = [
+  { deskId: 'f_desk_1', x: 365, y: 148 },
+  { deskId: 'f_desk_2', x: 475, y: 148 },
+  { deskId: 'f_desk_3', x: 585, y: 148 },
+  { deskId: 'f_desk_4', x: 695, y: 148 },
+  { deskId: 'f_desk_5', x: 365, y: 258 },
+  { deskId: 'f_desk_6', x: 475, y: 258 },
+  { deskId: 'f_desk_7', x: 585, y: 258 },
+  { deskId: 'f_desk_8', x: 695, y: 258 },
+];
+
+export const getDeskSlot = (index: number): DeskSlot => {
+  return WORKSTATION_SLOTS[index % WORKSTATION_SLOTS.length];
+};
 
 export const TASK_TEMPLATES_BY_CATEGORY: Record<BusinessCategoryId, Omit<import('@/types/game').Task, 'id' | 'createdAtDay' | 'assignedEmployeeId' | 'status' | 'progress' | 'remainingTicks'>[]> = {
   software_startup: [

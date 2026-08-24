@@ -20,31 +20,141 @@ const drawFurniture = (ctx: CanvasRenderingContext2D, item: OfficeFurniture, tic
   ctx.save();
 
   if (item.type === 'desk') {
-    // Wood Desk Top
-    ctx.fillStyle = '#e2e8f0';
+    const centerX = item.x + item.width / 2;
+
+    // 1. Ergonomic Swivel Chair (drawn behind/under desk)
+    // Caster wheel base
+    ctx.strokeStyle = '#475569';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(centerX - 10, item.y + item.height + 12);
+    ctx.lineTo(centerX + 10, item.y + item.height + 12);
+    ctx.moveTo(centerX, item.y + item.height + 4);
+    ctx.lineTo(centerX, item.y + item.height + 14);
+    ctx.stroke();
+
+    // Chair seat cushion
+    ctx.fillStyle = '#334155';
+    ctx.beginPath();
+    ctx.roundRect(centerX - 11, item.y + item.height - 1, 22, 10, 3);
+    ctx.fill();
+
+    // Chair backrest
+    ctx.fillStyle = '#1e293b';
+    ctx.beginPath();
+    ctx.roundRect(centerX - 10, item.y + item.height + 7, 20, 4, 2);
+    ctx.fill();
+
+    // Armrests
+    ctx.fillStyle = '#64748b';
+    ctx.fillRect(centerX - 13, item.y + item.height, 2, 8);
+    ctx.fillRect(centerX + 11, item.y + item.height, 2, 8);
+
+    // 2. Desk Wooden Surface
+    ctx.fillStyle = '#f1f5f9';
     ctx.beginPath();
     ctx.roundRect(item.x, item.y, item.width, item.height, 6);
     ctx.fill();
-    ctx.strokeStyle = '#94a3b8';
+    ctx.strokeStyle = '#cbd5e1';
     ctx.lineWidth = 1.5;
     ctx.stroke();
 
-    // Monitor Screen
+    // Subtle desk wood grain / border accent
+    ctx.fillStyle = '#e2e8f0';
+    ctx.fillRect(item.x + 3, item.y + 3, item.width - 6, 2);
+
+    // Desk accessory: Coffee mug
+    ctx.fillStyle = '#38bdf8';
+    ctx.beginPath();
+    ctx.arc(item.x + 10, item.y + 12, 4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.arc(item.x + 10, item.y + 12, 2.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#78350f'; // coffee
+    ctx.beginPath();
+    ctx.arc(item.x + 10, item.y + 12, 2, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 3. Monitor Stand & Screen (Centered with desk)
+    // Pedestal base
+    ctx.fillStyle = '#64748b';
+    ctx.beginPath();
+    ctx.roundRect(centerX - 8, item.y + 22, 16, 4, 2);
+    ctx.fill();
+
+    // Stand neck
+    ctx.fillStyle = '#94a3b8';
+    ctx.fillRect(centerX - 2, item.y + 18, 4, 5);
+
+    // Monitor Outer Bezel
+    ctx.fillStyle = '#0f172a';
+    ctx.beginPath();
+    ctx.roundRect(centerX - 18, item.y + 6, 36, 17, 3);
+    ctx.fill();
+
+    // Glowing Display Screen
+    ctx.fillStyle = '#090d16';
+    ctx.beginPath();
+    ctx.roundRect(centerX - 16, item.y + 8, 32, 13, 2);
+    ctx.fill();
+
+    // Animated Code / Charts on Screen
+    const screenPhase = Math.floor(tick / 20) % 3;
+    if (screenPhase === 0) {
+      // Syntax highlighting lines
+      ctx.fillStyle = '#38bdf8'; // cyan
+      ctx.fillRect(centerX - 14, item.y + 10, 12, 2);
+      ctx.fillStyle = '#ec4899'; // pink
+      ctx.fillRect(centerX - 14, item.y + 13, 8, 2);
+      ctx.fillStyle = '#22c55e'; // green
+      ctx.fillRect(centerX - 14, item.y + 16, 18, 2);
+    } else if (screenPhase === 1) {
+      // Bar chart lines
+      ctx.fillStyle = '#a855f7';
+      ctx.fillRect(centerX - 14, item.y + 14, 4, 5);
+      ctx.fillStyle = '#3b82f6';
+      ctx.fillRect(centerX - 8, item.y + 11, 4, 8);
+      ctx.fillStyle = '#10b981';
+      ctx.fillRect(centerX - 2, item.y + 9, 4, 10);
+      ctx.fillStyle = '#f59e0b';
+      ctx.fillRect(centerX + 4, item.y + 12, 4, 7);
+    } else {
+      // Terminal prompt with blinking cursor
+      ctx.fillStyle = '#22c55e';
+      ctx.fillRect(centerX - 14, item.y + 10, 16, 2);
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillRect(centerX - 14, item.y + 14, 10, 2);
+      if (tick % 30 < 15) {
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillRect(centerX - 2, item.y + 14, 3, 2);
+      }
+    }
+
+    // 4. Keyboard (Centered with desk)
+    ctx.fillStyle = '#334155';
+    ctx.beginPath();
+    ctx.roundRect(centerX - 13, item.y + 30, 26, 8, 2);
+    ctx.fill();
+    // Key highlights
+    ctx.fillStyle = '#64748b';
+    ctx.fillRect(centerX - 11, item.y + 31, 22, 2);
+    ctx.fillRect(centerX - 8, item.y + 34, 16, 2);
+
+    // 5. Mousepad & Ergonomic Mouse
     ctx.fillStyle = '#1e293b';
     ctx.beginPath();
-    ctx.roundRect(item.x + item.width / 2 - 16, item.y + 8, 32, 18, 3);
+    ctx.roundRect(centerX + 15, item.y + 29, 11, 10, 2);
     ctx.fill();
-
-    // Screen glow animation
-    ctx.fillStyle = (tick % 60 < 30) ? '#38bdf8' : '#818cf8';
-    ctx.fillRect(item.x + item.width / 2 - 14, item.y + 10, 28, 14);
-
-    // Keyboard & mouse
-    ctx.fillStyle = '#64748b';
-    ctx.fillRect(item.x + item.width / 2 - 12, item.y + 30, 24, 6);
+    // Mouse
+    ctx.fillStyle = '#e2e8f0';
     ctx.beginPath();
-    ctx.arc(item.x + item.width / 2 + 18, item.y + 33, 3, 0, Math.PI * 2);
+    ctx.roundRect(centerX + 17, item.y + 31, 7, 6, 2);
     ctx.fill();
+    // Mouse glowing wheel
+    ctx.fillStyle = '#38bdf8';
+    ctx.fillRect(centerX + 20, item.y + 32, 1.5, 2);
   } else if (item.type === 'coffee_machine') {
     // Coffee Bar Counter
     ctx.fillStyle = '#cbd5e1';
@@ -80,13 +190,6 @@ const drawFurniture = (ctx: CanvasRenderingContext2D, item: OfficeFurniture, tic
     ctx.fill();
     ctx.font = '14px serif';
     ctx.fillText('🚰', item.x + 6, item.y + 25);
-  } else if (item.type === 'plant') {
-    ctx.fillStyle = '#16a34a';
-    ctx.beginPath();
-    ctx.arc(item.x + item.width / 2, item.y + item.height / 2, item.width / 2, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.font = '16px serif';
-    ctx.fillText('🌿', item.x + 4, item.y + 20);
   } else if (item.type === 'server_rack') {
     ctx.fillStyle = '#0f172a';
     ctx.beginPath();
@@ -135,56 +238,87 @@ const drawFurniture = (ctx: CanvasRenderingContext2D, item: OfficeFurniture, tic
 const drawEmployee = (ctx: CanvasRenderingContext2D, emp: Employee, isSelected: boolean, tick: number) => {
   ctx.save();
 
-  // Breathing / Working bounce
-  const bounce = emp.status === 'working' ? Math.sin(tick * 0.15 + emp.x) * 2 : 0;
+  // Subtle breathing / working micro-bounce
+  const isWorking = emp.status === 'working';
+  const bounce = isWorking ? Math.sin(tick * 0.18 + emp.x) * 1.5 : Math.sin(tick * 0.08 + emp.x) * 0.8;
   const posX = emp.x;
   const posY = emp.y + bounce;
 
-  // Selection Halo & Shadow
+  // Ground / Chair Shadow
   ctx.beginPath();
-  ctx.ellipse(posX, posY + 16, 16, 6, 0, 0, Math.PI * 2);
-  ctx.fillStyle = 'rgba(0, 0, 0, 0.18)';
+  ctx.ellipse(posX, posY + 16, 14, 5, 0, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
   ctx.fill();
 
+  // Selection Ring
   if (isSelected) {
     ctx.beginPath();
-    ctx.arc(posX, posY, 24, 0, Math.PI * 2);
+    ctx.arc(posX, posY, 22, 0, Math.PI * 2);
     ctx.strokeStyle = '#C8A96B';
-    ctx.lineWidth = 3;
+    ctx.lineWidth = 2.5;
     ctx.setLineDash([4, 4]);
     ctx.stroke();
     ctx.setLineDash([]);
   }
 
-  // Role Color Halo
+  // Role Color & Meta
   const roleMeta = ROLE_INFO[emp.role] || { icon: '💼', title: 'Staff' };
 
-  // Body (Torso)
+  // 1. Torso / Shirt
   ctx.fillStyle = emp.avatarColor || '#3b82f6';
   ctx.beginPath();
-  ctx.roundRect(posX - 10, posY, 20, 16, 6);
+  ctx.roundRect(posX - 9, posY - 1, 18, 16, 5);
   ctx.fill();
 
-  // Head
+  // 2. Arms & Hands (Animated typing forward on the keyboard if working)
+  if (isWorking) {
+    const leftArmOffset = Math.sin(tick * 0.4) * 1.5;
+    const rightArmOffset = Math.cos(tick * 0.4) * 1.5;
+
+    // Sleeves
+    ctx.fillStyle = emp.avatarColor || '#3b82f6';
+    ctx.fillRect(posX - 12, posY + 1, 4, 8);
+    ctx.fillRect(posX + 8, posY + 1, 4, 8);
+
+    // Hands reaching to keyboard
+    ctx.fillStyle = '#fed7aa'; // Skin tone
+    ctx.fillRect(posX - 10, posY - 3 + leftArmOffset, 5, 5);
+    ctx.fillRect(posX + 5, posY - 3 + rightArmOffset, 5, 5);
+  } else {
+    // Resting arms
+    ctx.fillStyle = emp.avatarColor || '#3b82f6';
+    ctx.fillRect(posX - 12, posY + 2, 4, 9);
+    ctx.fillRect(posX + 8, posY + 2, 4, 9);
+    ctx.fillStyle = '#fed7aa';
+    ctx.fillRect(posX - 12, posY + 9, 4, 4);
+    ctx.fillRect(posX + 8, posY + 9, 4, 4);
+  }
+
+  // 3. Head & Face
   ctx.fillStyle = '#fed7aa'; // Skin tone
   ctx.beginPath();
-  ctx.arc(posX, posY - 6, 10, 0, Math.PI * 2);
+  ctx.arc(posX, posY - 7, 9, 0, Math.PI * 2);
   ctx.fill();
+
+  // Eyes (looking forward towards screen)
+  ctx.fillStyle = '#1e293b';
+  ctx.fillRect(posX - 4, posY - 8, 2, 2);
+  ctx.fillRect(posX + 2, posY - 8, 2, 2);
 
   // Hair / Hat
-  ctx.fillStyle = '#334155';
+  ctx.fillStyle = '#1e293b';
   ctx.beginPath();
-  ctx.arc(posX, posY - 10, 9, Math.PI, Math.PI * 2);
+  ctx.arc(posX, posY - 10, 8.5, Math.PI, Math.PI * 2);
   ctx.fill();
 
-  // Role Mini Badge
-  ctx.font = '12px serif';
-  ctx.fillText(roleMeta.icon, posX - 18, posY - 10);
+  // Role Mini Badge Icon
+  ctx.font = '11px serif';
+  ctx.fillText(roleMeta.icon, posX - 17, posY - 11);
 
   // Name Label Pill
-  ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
   ctx.beginPath();
-  ctx.roundRect(posX - emp.name.length * 3.5 - 6, posY - 28, emp.name.length * 7 + 12, 16, 4);
+  ctx.roundRect(posX - emp.name.length * 3.5 - 6, posY - 28, emp.name.length * 7 + 12, 15, 4);
   ctx.fill();
 
   ctx.fillStyle = '#ffffff';
@@ -192,13 +326,13 @@ const drawEmployee = (ctx: CanvasRenderingContext2D, emp: Employee, isSelected: 
   ctx.textAlign = 'center';
   ctx.fillText(emp.name, posX, posY - 17);
 
-  // Status Indicator Dot / Emoji
+  // Status Indicator Emoji
   if (emp.stress > 65) {
     ctx.font = '12px serif';
     ctx.fillText('⚠️', posX + 10, posY - 12);
-  } else if (emp.status === 'working') {
+  } else if (isWorking) {
     const sparkles = ['⚡', '💡', '🔥', '📈', '✨'];
-    const icon = sparkles[(Math.floor(tick / 30) + emp.name.length) % sparkles.length];
+    const icon = sparkles[(Math.floor(tick / 25) + emp.name.length) % sparkles.length];
     ctx.font = '12px serif';
     ctx.fillText(icon, posX + 10, posY - 12);
   } else if (emp.status === 'on_break') {
@@ -206,13 +340,13 @@ const drawEmployee = (ctx: CanvasRenderingContext2D, emp: Employee, isSelected: 
     ctx.fillText('☕', posX + 10, posY - 12);
   }
 
-  // Energy / Stress Mini Bar
-  const barWidth = 24;
-  const barHeight = 3;
-  ctx.fillStyle = 'rgba(0,0,0,0.3)';
-  ctx.fillRect(posX - barWidth / 2, posY + 20, barWidth, barHeight);
-  ctx.fillStyle = emp.energy > 50 ? '#22c55e' : (emp.energy > 20 ? '#eab308' : '#ef4444');
-  ctx.fillRect(posX - barWidth / 2, posY + 20, (barWidth * emp.energy) / 100, barHeight);
+  // Energy / Morale Mini Bar
+  const barWidth = 22;
+  const barHeight = 2.5;
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.3)';
+  ctx.fillRect(posX - barWidth / 2, posY + 19, barWidth, barHeight);
+  ctx.fillStyle = emp.energy > 50 ? '#22c55e' : emp.energy > 20 ? '#eab308' : '#ef4444';
+  ctx.fillRect(posX - barWidth / 2, posY + 19, (barWidth * emp.energy) / 100, barHeight);
 
   // Speech Bubble
   if (emp.speechBubble && emp.speechBubble.expiresAt > Date.now()) {

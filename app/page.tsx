@@ -18,7 +18,8 @@ import {
   INITIAL_MILESTONES,
   TASK_TEMPLATES_BY_CATEGORY,
   BUILTIN_SCENARIOS,
-  ROLE_INFO
+  ROLE_INFO,
+  getDeskSlot
 } from '@/lib/constants';
 import { playSound } from '@/lib/sound';
 
@@ -81,7 +82,7 @@ export default function GamePage() {
         role: 'developer',
         roleTitle: 'Senior Fullstack Dev',
         departmentId: 'dept_dev',
-        assignedDeskId: 'desk_1',
+        assignedDeskId: 'f_desk_1',
         assignedTaskId: initialTasks[0]?.id || null,
         skillLevel: 65,
         speed: 60,
@@ -108,10 +109,10 @@ export default function GamePage() {
         tasksCompletedCount: 0,
         totalRevenueGenerated: 0,
         daysAtCompany: 1,
-        x: 350,
-        y: 190,
-        targetX: 350,
-        targetY: 190
+        x: 365,
+        y: 148,
+        targetX: 365,
+        targetY: 148
       },
       {
         id: 'emp_2',
@@ -121,7 +122,7 @@ export default function GamePage() {
         role: 'designer',
         roleTitle: 'Product Designer',
         departmentId: 'dept_dev',
-        assignedDeskId: 'desk_2',
+        assignedDeskId: 'f_desk_2',
         assignedTaskId: null,
         skillLevel: 55,
         speed: 55,
@@ -148,10 +149,10 @@ export default function GamePage() {
         tasksCompletedCount: 0,
         totalRevenueGenerated: 0,
         daysAtCompany: 1,
-        x: 420,
-        y: 190,
-        targetX: 420,
-        targetY: 190
+        x: 475,
+        y: 148,
+        targetX: 475,
+        targetY: 148
       }
     ];
 
@@ -344,22 +345,21 @@ export default function GamePage() {
   const handleHireCandidate = (candidate: Omit<Employee, 'id' | 'assignedTaskId' | 'assignedDeskId' | 'status' | 'x' | 'y' | 'targetX' | 'targetY' | 'tasksCompletedCount' | 'totalRevenueGenerated' | 'daysAtCompany'>) => {
     const newId = `emp_${Date.now()}`;
     const deskCount = gameState.employees.length;
-    const spawnX = 350 + (deskCount % 4) * 70;
-    const spawnY = 190 + Math.floor(deskCount / 4) * 80;
+    const slot = getDeskSlot(deskCount);
 
     const newEmp: Employee = {
       ...candidate,
       id: newId,
       assignedTaskId: null,
-      assignedDeskId: `desk_${deskCount + 1}`,
+      assignedDeskId: slot.deskId,
       status: 'idle',
       tasksCompletedCount: 0,
       totalRevenueGenerated: 0,
       daysAtCompany: 1,
-      x: spawnX,
-      y: spawnY,
-      targetX: spawnX,
-      targetY: spawnY
+      x: slot.x,
+      y: slot.y,
+      targetX: slot.x,
+      targetY: slot.y
     };
 
     setGameState((prev) => ({
@@ -680,14 +680,13 @@ export default function GamePage() {
             if (newStress <= 5 && newEnergy >= 95) {
               newStatus = emp.assignedTaskId ? 'working' : 'idle';
               const deskIndex = prev.employees.findIndex((e) => e.id === emp.id);
-              const deskX = 350 + (deskIndex % 4) * 70;
-              const deskY = 190 + Math.floor(deskIndex / 4) * 80;
+              const slot = getDeskSlot(deskIndex !== -1 ? deskIndex : 0);
               return {
                 ...emp,
                 x: newX,
                 y: newY,
-                targetX: deskX,
-                targetY: deskY,
+                targetX: slot.x,
+                targetY: slot.y,
                 status: newStatus,
                 morale: newMorale,
                 stress: newStress,
