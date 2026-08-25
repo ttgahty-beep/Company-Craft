@@ -187,13 +187,6 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       <main className="relative z-10 flex-1">
         <section id="hero_section" className="py-12 sm:py-20 px-4 sm:px-8 max-w-7xl mx-auto">
           <div className="text-center max-w-3xl mx-auto space-y-6">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-white/80 shadow-sm">
-              <Sparkles className="w-3.5 h-3.5 text-[#C8A96B] animate-pulse" />
-              <span className="text-xs font-bold text-[#243324]">
-                Interactive 3D Tubes Cursor · 2D Floor Simulation · Gemini AI
-              </span>
-            </div>
-
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-[#1c301c] tracking-tight leading-[1.12] drop-shadow-sm">
               Incorporate, Scale, and Command Your Company
             </h1>
