@@ -17,6 +17,7 @@ import {
   Save,
   Menu,
   Sparkles,
+  Zap,
   LogOut,
   UserCheck
 } from 'lucide-react';
@@ -88,7 +89,7 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
                 Day {state.day}
               </span>
             </div>
-            <p className="text-[11px] text-[#F7F4ED]/90 font-medium">
+            <p className="text-xs text-[#F7F4ED]/90 font-medium">
               CEO: {state.founderName || 'Founder'} · Lvl {state.officeLevel} Office
             </p>
           </div>
@@ -96,11 +97,11 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
       </div>
 
       {/* Center: Core KPIs (Cash, Morale, Stress, Reputation, Daily Burn) */}
-      <div className="flex items-center gap-2 sm:gap-3 overflow-x-auto py-1 no-scrollbar">
+      <div className="flex items-center gap-2 sm:gap-2.5 overflow-x-auto py-1 no-scrollbar">
         {/* Cash Balance */}
         <div
           id="kpi_cash_pill"
-          className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#F7F4ED] text-[#243324] border border-[#C7D3C0] shadow-sm"
+          className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#F7F4ED] text-[#243324] border border-[#C7D3C0] shadow-xs"
           title={`Liquid Cash Reserves. Daily expenses: -$${dailyBurn}/day`}
         >
           <div className="w-6 h-6 rounded-lg bg-[#8FA28A]/20 text-[#8FA28A] flex items-center justify-center font-black text-xs">
@@ -119,7 +120,7 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
         {/* Morale KPI */}
         <div
           id="kpi_morale_pill"
-          className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#F7F4ED] text-[#243324] border border-[#C7D3C0] shadow-sm"
+          className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#F7F4ED] text-[#243324] border border-[#C7D3C0] shadow-xs"
           title="Team Average Morale (Influences speed and retention)"
         >
           <Heart className={`w-4 h-4 ${avgMorale > 60 ? 'text-[#8FA28A] fill-[#8FA28A]' : 'text-rose-500'}`} />
@@ -136,7 +137,7 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
         {/* Stress KPI */}
         <div
           id="kpi_stress_pill"
-          className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#F7F4ED] text-[#243324] border border-[#C7D3C0] shadow-sm"
+          className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#F7F4ED] text-[#243324] border border-[#C7D3C0] shadow-xs"
           title="Team Average Stress (High stress leads to burnout!)"
         >
           <Flame className={`w-4 h-4 ${avgStress > 50 ? 'text-[#C8A96B] fill-[#C8A96B] animate-pulse' : 'text-[#8FA28A]'}`} />
@@ -153,7 +154,7 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
         {/* Reputation KPI */}
         <div
           id="kpi_reputation_pill"
-          className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#F7F4ED] text-[#243324] border border-[#C7D3C0] shadow-sm"
+          className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#F7F4ED] text-[#243324] border border-[#C7D3C0] shadow-xs"
           title="Market Reputation (Unlocks premium clients and top talent)"
         >
           <Award className="w-4 h-4 text-[#C8A96B]" />
@@ -171,7 +172,7 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
       {/* Right: Simulation Speed, Audio, Save, AI Scenario trigger */}
       <div className="flex items-center gap-1.5 sm:gap-2">
         {/* Time Speed Control Group */}
-        <div className="flex items-center bg-[#243324]/25 p-1 rounded-xl border border-[#C7D3C0]/40 shadow-xs backdrop-blur-xs">
+        <div className="flex items-center bg-[#243324]/20 p-1 rounded-xl border border-white/20 shadow-xs backdrop-blur-xs">
           <button
             id="btn_speed_pause"
             onClick={() => handleSpeedClick(0)}
@@ -211,14 +212,15 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
           <button
             id="btn_speed_3x"
             onClick={() => handleSpeedClick(3)}
-            className={`px-1.5 py-1 rounded-lg text-[11px] font-bold transition-all ${
+            className={`p-1.5 px-2 rounded-lg text-xs font-black transition-all flex items-center gap-1 ${
               state.gameSpeed === 3
-                ? 'bg-[#F7F4ED] text-[#243324] shadow-xs font-extrabold'
+                ? 'bg-[#F7F4ED] text-[#243324] shadow-xs'
                 : 'text-white/80 hover:text-white hover:bg-white/15'
             }`}
             title="Super Speed (3x)"
           >
-            3x
+            <Zap className="w-3.5 h-3.5 text-[#C8A96B]" />
+            <span>3x</span>
           </button>
         </div>
 
@@ -227,10 +229,10 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
           <button
             id="btn_nav_trigger_scenario"
             onClick={onTriggerScenario}
-            className="hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#C8A96B] hover:bg-[#b89859] text-[#243324] border border-[#b89859] shadow-sm transition-colors text-xs font-bold"
+            className="hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/20 shadow-xs transition-colors text-xs font-bold"
             title="Spawn a new AI business scenario"
           >
-            <Sparkles className="w-3.5 h-3.5 text-[#243324]" />
+            <Sparkles className="w-3.5 h-3.5 text-[#C8A96B]" />
             <span>AI Scenario</span>
           </button>
         )}
@@ -259,9 +261,9 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
         <button
           id="btn_open_save"
           onClick={onOpenSaveModal}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#F7F4ED] text-[#243324] hover:bg-[#eae5d8] font-bold text-xs shadow-sm transition-colors border border-[#C7D3C0]"
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white font-bold text-xs shadow-xs transition-colors"
         >
-          <Save className="w-3.5 h-3.5 text-[#8FA28A]" />
+          <Save className="w-3.5 h-3.5 text-[#F7F4ED]" />
           <span className="hidden sm:inline">Save / Load</span>
         </button>
 
@@ -269,13 +271,13 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
         {currentUser && (
           <div className="flex items-center gap-1.5 pl-1 border-l border-white/20">
             <div
-              className="hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-black/15 text-white text-xs"
+              className="hidden lg:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-black/15 text-white text-xs border border-white/10"
               title={`Logged in as ${currentUser.email} (${currentUser.role || 'Executive'})`}
             >
               <UserCheck className="w-3.5 h-3.5 text-[#C8A96B]" />
               <span className="font-semibold max-w-[100px] truncate">{currentUser.name}</span>
               {currentUser.isDemo && (
-                <span className="text-[9px] font-black uppercase px-1 py-0.2 bg-[#C8A96B] text-[#243324] rounded">
+                <span className="text-[10px] font-black uppercase px-1 py-0.2 bg-[#C8A96B] text-[#243324] rounded">
                   Demo
                 </span>
               )}
@@ -285,7 +287,7 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
               <button
                 id="btn_navbar_sign_out"
                 onClick={onSignOut}
-                className="flex items-center gap-1 p-2 sm:px-2.5 sm:py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition-colors"
+                className="flex items-center gap-1.5 p-2 sm:px-3 sm:py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-bold transition-colors"
                 title="Sign out & return to Landing Page"
               >
                 <LogOut className="w-3.5 h-3.5" />

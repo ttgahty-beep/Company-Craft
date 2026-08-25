@@ -443,45 +443,49 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
       {!selectedEmployee && !selectedRoom && !selectedTask && (
         <div className="p-4 space-y-4">
           <div>
-            <h3 className="font-extrabold text-base text-[#243324]">
+            <h2 className="font-extrabold text-base text-[#243324]">
               Company Diagnostic
-            </h3>
+            </h2>
             <p className="text-xs text-[#5A6B56] font-medium">
               Select an employee, desk, or room in the 2D office to inspect.
             </p>
           </div>
 
           {/* Quick Metrics */}
-          <div className="p-3 bg-white rounded-xl space-y-2 text-xs border border-[#C7D3C0] shadow-xs">
-            <div className="flex justify-between font-medium">
-              <span className="text-[#5A6B56]">Lifetime Revenue:</span>
-              <span className="font-black text-[#8FA28A]">${state.lifetimeRevenue.toLocaleString()}</span>
+          <div className="p-3.5 bg-white rounded-xl space-y-2.5 text-xs border border-[#C7D3C0] shadow-xs">
+            <div className="flex items-baseline justify-between font-medium gap-2">
+              <span className="text-[#5A6B56] shrink-0">Lifetime Revenue</span>
+              <span className="flex-1 border-b border-dotted border-[#C7D3C0]/80 min-w-4 mb-1" />
+              <span className="font-black text-[#8FA28A] shrink-0">${state.lifetimeRevenue.toLocaleString()}</span>
             </div>
-            <div className="flex justify-between font-medium">
-              <span className="text-[#5A6B56]">Completed Projects:</span>
-              <span className="font-black text-[#243324]">
+            <div className="flex items-baseline justify-between font-medium gap-2">
+              <span className="text-[#5A6B56] shrink-0">Completed Projects</span>
+              <span className="flex-1 border-b border-dotted border-[#C7D3C0]/80 min-w-4 mb-1" />
+              <span className="font-black text-[#243324] shrink-0">
                 {state.tasks.filter((t) => t.status === 'done').length} Deliverables
               </span>
             </div>
-            <div className="flex justify-between font-medium">
-              <span className="text-[#5A6B56]">Daily Office Rent:</span>
-              <span className="font-bold text-[#C8A96B]">-${state.dailyRent}/day</span>
+            <div className="flex items-baseline justify-between font-medium gap-2">
+              <span className="text-[#5A6B56] shrink-0">Daily Office Rent</span>
+              <span className="flex-1 border-b border-dotted border-[#C7D3C0]/80 min-w-4 mb-1" />
+              <span className="font-bold text-[#C8A96B] shrink-0">-${state.dailyRent}/day</span>
             </div>
-            <div className="flex justify-between font-medium">
-              <span className="text-[#5A6B56]">Total Payroll:</span>
-              <span className="font-bold text-[#C8A96B]">
+            <div className="flex items-baseline justify-between font-medium gap-2">
+              <span className="text-[#5A6B56] shrink-0">Total Payroll</span>
+              <span className="flex-1 border-b border-dotted border-[#C7D3C0]/80 min-w-4 mb-1" />
+              <span className="font-bold text-[#C8A96B] shrink-0">
                 -${state.employees.reduce((acc, e) => acc + e.salary, 0)}/day
               </span>
             </div>
           </div>
 
           {/* Quick Pro-Tip */}
-          <div className="p-3 rounded-xl bg-white border border-[#C7D3C0] text-xs shadow-xs">
-            <div className="font-extrabold text-[#8FA28A] flex items-center gap-1.5 mb-1">
+          <div className="p-4 rounded-xl bg-white border border-[#C7D3C0] text-xs shadow-xs">
+            <div className="font-extrabold text-[#8FA28A] flex items-center gap-1.5 mb-1.5">
               <span>💡</span>
-              <span>Founder Tip</span>
+              <span className="text-xs">Founder Tip</span>
             </div>
-            <p className="text-[#243324] text-[11px] leading-relaxed font-medium">
+            <p className="text-[#243324] text-xs leading-relaxed font-medium">
               Match employee roles to task requirements for +25% productivity and minimal failure risk. If stress climbs above 60%, click on the staff member and give them a break in the Kitchen!
             </p>
           </div>

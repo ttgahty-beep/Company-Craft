@@ -19,3 +19,13 @@ export function getGeminiClient(): GoogleGenAI | null {
   }
   return aiClient;
 }
+
+export const RECOMMENDED_TEXT_MODELS = [
+  'gemini-3.1-flash-lite',
+  'gemini-3.7-flash',
+  'gemini-flash-latest'
+] as const;
+
+export async function waitDelay(ms: number) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}

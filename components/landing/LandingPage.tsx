@@ -147,7 +147,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <span className="font-extrabold text-base sm:text-lg tracking-tight text-[#243324] block leading-tight">
                 CompanyCraft
               </span>
-              <span className="text-[10px] uppercase font-bold tracking-wider text-[#5A6B56]">
+              <span className="text-xs uppercase font-bold tracking-wider text-[#5A6B56]">
                 2D Startup Simulator
               </span>
             </div>
@@ -194,7 +194,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               </span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-[#243324] tracking-tight leading-[1.12] drop-shadow-xs">
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-[#1c301c] tracking-tight leading-[1.12] drop-shadow-sm">
               Incorporate, Scale, and Command Your Company
             </h1>
 
@@ -282,13 +282,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               {activePreviewTab === 'office' && (
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
                   <div className="space-y-3 lg:col-span-1">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#8FA28A] flex items-center gap-1.5">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#6B8566] flex items-center gap-1.5">
                       <Building2 className="w-3.5 h-3.5 text-[#C8A96B]" />
                       Spatial Office Simulation
                     </span>
-                    <h3 className="text-xl sm:text-2xl font-black text-[#243324]">
+                    <h2 className="text-xl sm:text-2xl font-black text-[#243324]">
                       Watch Your Team Live in Action
-                    </h3>
+                    </h2>
                     <p className="text-xs sm:text-sm text-[#5A6B56] leading-relaxed">
                       Custom isometric floor with interactive desks, executive suites, conference hubs, and coffee break lounges. Click any employee to inspect traits, stress, and salary.
                     </p>
@@ -335,13 +335,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               {activePreviewTab === 'kanban' && (
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
                   <div className="space-y-3 lg:col-span-1">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#8FA28A] flex items-center gap-1.5">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#6B8566] flex items-center gap-1.5">
                       <KanbanSquare className="w-3.5 h-3.5 text-[#C8A96B]" />
                       Revenue Engine
                     </span>
-                    <h3 className="text-xl sm:text-2xl font-black text-[#243324]">
+                    <h2 className="text-xl sm:text-2xl font-black text-[#243324]">
                       Agile Task Delivery Pipelines
-                    </h3>
+                    </h2>
                     <p className="text-xs sm:text-sm text-[#5A6B56] leading-relaxed">
                       Move features through Backlog, Ready, In Progress, Review, and Delivered stages. Match specialist roles for +25% productivity multipliers!
                     </p>
@@ -386,13 +386,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               {activePreviewTab === 'ai' && (
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
                   <div className="space-y-3 lg:col-span-1">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#8FA28A] flex items-center gap-1.5">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#6B8566] flex items-center gap-1.5">
                       <Bot className="w-3.5 h-3.5 text-[#C8A96B]" />
                       Executive AI Consultant
                     </span>
-                    <h3 className="text-xl sm:text-2xl font-black text-[#243324]">
+                    <h2 className="text-xl sm:text-2xl font-black text-[#243324]">
                       Powered by Gemini Intelligence
-                    </h3>
+                    </h2>
                     <p className="text-xs sm:text-sm text-[#5A6B56] leading-relaxed">
                       Receive real-time tactical feedback on burn rates, employee burnout, and dynamic trade-off scenarios generated tailored to your live company balance sheet.
                     </p>
@@ -406,7 +406,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                         <p className="font-semibold">
                           &quot;Founder, your liquid reserves are at $24,500 with a $420 daily burn rate. I recommend investing in the CI/CD Pipeline upgrade to increase engineering output by +20% before hiring your 5th developer.&quot;
                         </p>
-                        <span className="text-[10px] text-[#5A6B56] block">Tactical AI Recommendation · 98% Confidence</span>
+                        <span className="text-xs text-[#5A6B56] block">Tactical AI Recommendation · 98% Confidence</span>
                       </div>
                     </div>
                   </div>
@@ -416,13 +416,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               {activePreviewTab === 'analytics' && (
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
                   <div className="space-y-3 lg:col-span-1">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#8FA28A] flex items-center gap-1.5">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#6B8566] flex items-center gap-1.5">
                       <BarChart3 className="w-3.5 h-3.5 text-[#C8A96B]" />
                       Financial Intelligence
                     </span>
-                    <h3 className="text-xl sm:text-2xl font-black text-[#243324]">
+                    <h2 className="text-xl sm:text-2xl font-black text-[#243324]">
                       Runway, Morale & Lifetime ROI
-                    </h3>
+                    </h2>
                     <p className="text-xs sm:text-sm text-[#5A6B56] leading-relaxed">
                       Comprehensive financial dashboards tracking daily cash trajectories, cumulative revenues, employee morale indexes, and department headcount allocation.
                     </p>
@@ -480,8 +480,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       </main>
 
       {/* Footer */}
-      <footer id="landing_footer" className="relative z-20 bg-white/80 backdrop-blur-xl border-t border-white/70 py-6 px-4 sm:px-8 text-center text-xs text-[#5A6B56]">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <footer id="landing_footer" className="relative z-20 bg-white/80 backdrop-blur-xl border-t border-white/70 py-6 px-6 sm:px-10 lg:px-12 text-xs text-[#5A6B56]">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <div className="w-6 h-6 rounded-lg bg-[#8FA28A] text-white flex items-center justify-center font-bold text-xs shadow-xs">
               CC
@@ -489,7 +489,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <span className="font-bold text-[#243324]">CompanyCraft Simulator</span>
             <span>· All rights reserved</span>
           </div>
-          <div className="flex items-center gap-4 text-xs font-semibold">
+          <div className="flex items-center gap-6 text-xs font-semibold">
             <button onClick={() => handleDemoLogin('ceo')} className="text-[#243324] hover:text-[#8FA28A] transition-colors underline">
               👑 CEO Demo
             </button>

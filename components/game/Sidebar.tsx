@@ -138,7 +138,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   <span className={isActive ? 'text-[#8FA28A]' : 'text-[#F7F4ED]/90'}>
                     {item.icon}
                   </span>
-                  <span className="truncate">{item.label}</span>
+                  <span className="whitespace-nowrap">{item.label}</span>
                 </div>
 
                 {item.badge && (
